@@ -1,13 +1,14 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl">
+<html lang="ar">
 <head>
   <base href="./">
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>QS Finance</title>
-  <meta name="claude:search" content="QS Finance تطبيق مالية شخصية بالعربي: حسابات ومصاريف وميزانيات وأقساط وتقارير. أخضر وأبيض، من اليمين لليسار، شغّال بالمتصفح وبينضاف للشاشة الرئيسية.">
+  <meta name="claude:search" content="QS Finance تطبيق مالية شخصية بالعربي: حسابات ومصاريف وميزانيات وأقساط وتقارير. شكل ملكي أخضر زمردي وذهبي، فاتح وغامق، من اليمين لليسار، شغّال بالمتصفح وبينضاف للشاشة الرئيسية.">
   <meta name="description" content="QS Finance: مصاريفك وحساباتك وميزانيتك">
-  <meta name="theme-color" content="#1B6B4F">
+  <meta name="theme-color" content="#F6F4EC" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#08120F" media="(prefers-color-scheme: dark)">
 
   <!-- Add to Home Screen on iPhone: opens full screen with this name and icon. -->
   <meta name="mobile-web-app-capable" content="yes">
@@ -18,9 +19,59 @@
 
   <link rel="icon" type="image/png" href="favicon.png"/>
   <link rel="manifest" href="manifest.json">
+  <!-- Start the app's code download at once, before the loader script asks for it. -->
+  <link rel="preload" href="main.dart.js" as="script">
+
+  <!-- The welcome card shows the moment the page opens, while the app downloads.
+       Plain HTML and CSS only, so it needs nothing else from the network. -->
+  <style>
+    html, body { margin: 0; height: 100%; background: #04261C; }
+    #loading {
+      position: fixed; inset: 0; z-index: 10;
+      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 22px;
+      background: radial-gradient(120% 80% at 50% 0%, #0E6B4E 0%, #0A4A37 45%, #04261C 100%);
+      color: #F3E3A8; font-family: -apple-system, "SF Arabic", "Segoe UI", Tahoma, system-ui, sans-serif;
+      transition: opacity .35s ease;
+    }
+    #loading.done { opacity: 0; pointer-events: none; }
+    #loading .mark { width: 96px; height: 96px; border-radius: 26px; background: #0B6E4F;
+      box-shadow: 0 10px 40px rgba(0,0,0,.35), inset 0 0 0 1px rgba(233,201,100,.35); }
+    #loading .name { font-size: 22px; font-weight: 700; letter-spacing: .5px; color: #fff; }
+    #loading .hint { font-size: 15px; color: #CFE3D9; min-height: 1.4em; text-align: center; padding: 0 24px; }
+    #loading .hint.error { color: #FFD7CF; }
+    #loading .bar { width: 160px; height: 4px; border-radius: 4px; background: rgba(233,201,100,.2); overflow: hidden; }
+    #loading .bar i { display: block; width: 40%; height: 100%; border-radius: 4px; background: #E9C964;
+      animation: qs-slide 1.2s ease-in-out infinite; }
+    @keyframes qs-slide { from { transform: translateX(130%); } to { transform: translateX(-260%); } }
+    @media (prefers-reduced-motion: reduce) {
+      #loading .bar i { animation: none; width: 100%; opacity: .6; }
+      #loading { transition: none; }
+    }
+  </style>
 </head>
-<body style="margin:0;background:#F4FAF6">
-  <div id="loading" style="font-family:system-ui,sans-serif;text-align:center;margin-top:40vh;color:#1B6B4F">جاري تحميل QS Finance…</div>
+<body>
+  <div id="loading" dir="rtl" role="status" aria-live="polite">
+    <svg class="mark" viewBox="0 0 96 96" aria-hidden="true">
+      <text x="48" y="56" text-anchor="middle" font-size="34" font-weight="700" fill="#fff"
+            font-family="-apple-system, 'Segoe UI', system-ui, sans-serif" direction="ltr">QS</text>
+      <rect x="31" y="66" width="34" height="4" rx="2" fill="#E9C964"/>
+    </svg>
+    <div class="name" dir="ltr">QS Finance</div>
+    <div class="bar" aria-hidden="true"><i></i></div>
+    <div class="hint" id="loading-hint">لحظة، نجهّز لك حساباتك…</div>
+  </div>
+  <script>
+    // On a slow connection, say so instead of leaving the card silent; if it
+    // still has not opened long after, offer a reload.
+    setTimeout(function () {
+      var hint = document.getElementById('loading-hint');
+      if (hint && !hint.classList.contains('error')) hint.textContent = 'النت بطيء شوي، لسّه نحمّل. أول مرة بس بتطوّل.';
+    }, 9000);
+    setTimeout(function () {
+      var hint = document.getElementById('loading-hint');
+      if (hint && !hint.classList.contains('error')) hint.textContent = 'طوّل أكتر من العادة. إذا ما فتح، حدّث الصفحة.';
+    }, 45000);
+  </script>
   <script src="flutter_bootstrap.js" async></script>
 </body>
 </html>
